@@ -2729,7 +2729,36 @@
        FOOTER
   ======================================= -->
 
-  <footer>
+  <style>
+.ddl-add{max-width:1100px;margin:0 auto;padding:64px 24px}
+.ddl-add h2{font-size:2rem;font-weight:800;color:#172033;margin-bottom:8px}
+.ddl-add p{color:#64748b;margin-bottom:20px}
+.ddl-add video{width:100%;border-radius:16px;background:#080f1d;box-shadow:0 20px 50px rgba(8,15,29,.25)}
+.ddl-add table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+.ddl-add th,.ddl-add td{padding:12px 16px;border-bottom:1px solid #e2e8f0;text-align:left;color:#172033}
+.ddl-team{display:flex;gap:24px;flex-wrap:wrap}
+.ddl-team a{display:flex;flex-direction:column;align-items:center;gap:8px;color:#172033;font-weight:600}
+.ddl-team img{width:96px;height:96px;border-radius:50%}
+.ddl-scroll{overflow-x:auto}
+</style>
+<section class="ddl-add" id="explainer">
+  <h2>Watch the explainer</h2>
+  <p>What DDLSim-Lab does and what the first measurements show (1:22).</p>
+  <video controls preload="metadata" playsinline poster="static/images/explainer-poster.jpg" src="static/videos/ddlsim_explainer.mp4"></video>
+</section>
+<section class="ddl-add" id="results">
+  <h2>v1 results</h2>
+  <p>PyTorch DDP training step time, measured on two emulated nodes on one CPU.</p>
+  <div class="ddl-scroll"><table><tr><th>Scenario</th><th>Median step (ms)</th><th>P95 (ms)</th></tr>
+  <tr><td>Baseline</td><td>2.33</td><td>4.24</td></tr>
+  <tr><td>50 ms delay per node</td><td>203</td><td>205</td></tr>
+  <tr><td>2% loss per node</td><td>3.07</td><td>131</td></tr>
+  <tr><td>20 Mbit/s limit</td><td>148</td><td>153</td></tr>
+  <tr><td>Combined faults</td><td>1535</td><td>2174</td></tr>
+  </table></div>
+  <p style="margin-top:14px"><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/results-v1.md">Method, raw data and how to reproduce</a></p>
+</section>
+<footer>
 
     <div class="container">
 
