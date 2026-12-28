@@ -3,28 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>DDLSim-Lab | Technical Research Blog</title>
-
-  <meta
-    name="description"
-    content="Technical research notes, experiments, system insights, and development updates from DDLSim-Lab."
-  >
-
-  <meta name="theme-color" content="#080f1d">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-
+  <title>Research Notes on Distributed Training and Network Faults | DDLSim-Lab</title>
+  <meta name="description" content="DDLSim-Lab research notes: measured v1 results and planned research on failure models, learned scheduling and federated learning.">
+  <link rel="canonical" href="https://ktruby-oss.github.io/DDLSIM/blog.html">
+  <meta name="theme-color" content="#0b2545">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DDLSim-Lab">
+  <meta property="og:title" content="Research Notes on Distributed Training and Network Faults | DDLSim-Lab">
+  <meta property="og:description" content="DDLSim-Lab research notes: measured v1 results and planned research on failure models, learned scheduling and federated learning.">
+  <meta property="og:url" content="https://ktruby-oss.github.io/DDLSIM/blog.html">
+  <meta property="og:image" content="https://ktruby-oss.github.io/DDLSIM/static/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDLSim-Lab: what network faults cost distributed deep learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Notes on Distributed Training and Network Faults | DDLSim-Lab">
+  <meta name="twitter:description" content="DDLSim-Lab research notes: measured v1 results and planned research on failure models, learned scheduling and federated learning.">
+  <meta name="twitter:image" content="https://ktruby-oss.github.io/DDLSIM/static/brand/og-image.jpg">
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ktruby-oss.github.io/DDLSIM/#organization", "name": "DDLSim-Lab", "url": "https://ktruby-oss.github.io/DDLSIM/", "logo": "https://ktruby-oss.github.io/DDLSIM/static/brand/icon-512.png", "email": "kaitlyn.truby@keemail.me", "sameAs": ["https://github.com/ktruby-oss/DDLSim-Lab", "https://github.com/ktruby-oss/DDLSIM"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ktruby-oss.github.io/DDLSIM/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ktruby-oss.github.io/DDLSIM/blog.html"}]}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  >
-
-  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <link rel="stylesheet" href="static/css/icons.css">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
 
   <style>
 
@@ -1964,6 +1970,7 @@
 
   </style>
   <link rel="stylesheet" href="static/css/ddl-add.css">
+  <link rel="stylesheet" href="static/css/site.css">
 </head>
 
 
@@ -1982,118 +1989,13 @@
        NAVIGATION
   ======================================= -->
 
-  <nav
-    class="navbar site-navbar"
-    role="navigation"
-    aria-label="Main navigation">
-
-    <div class="container">
-
-      <div class="navbar-brand">
-
-        <a
-          class="navbar-item brand"
-          href="index.html">
-
-          <span class="brand-mark">
-            <i class="fas fa-microchip"></i>
-          </span>
-
-          <span>
-            DDLSim-Lab
-          </span>
-
-        </a>
-
-
-        <a
-          role="button"
-          class="navbar-burger"
-          aria-label="Open navigation"
-          aria-expanded="false"
-          aria-controls="mainNavigation"
-          data-target="mainNavigation">
-
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-
-        </a>
-
-      </div>
-
-
-      <div
-        id="mainNavigation"
-        class="navbar-menu">
-
-        <div class="navbar-end">
-
-          <a
-            class="navbar-item"
-            href="index.html">
-            Home
-          </a>
-
-
-          <a
-            class="navbar-item"
-            href="about.html">
-            About
-          </a>
-
-
-          <a
-            class="navbar-item"
-            href="research.html">
-            Research
-          </a>
-
-
-          <a
-            class="navbar-item"
-            href="documentation.html">
-            Docs
-          </a>
-
-
-          <a
-            class="navbar-item is-active"
-            href="blog.html">
-            Blog
-          </a>
-
-
-          <a
-            class="navbar-item"
-            href="contact.html">
-            Contact
-          </a>
-
-
-          <a
-            class="navbar-item github-nav"
-            href="https://github.com/ktruby-oss/DDLSim-Lab"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            <span class="icon">
-              <i class="fab fa-github"></i>
-            </span>
-
-            <span>
-              GitHub
-            </span>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </nav>
+  <header class="sh">
+  <div class="sh-in">
+    <a class="sh-logo" href="index.html"><img src="static/brand/logo-light.svg" alt="DDLSim-Lab, distributed learning systems" width="200" height="45"></a>
+    <button class="sh-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sh-nav" onclick="var n=document.getElementById('sh-nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <nav id="sh-nav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="results.html">Results</a><a href="documentation.html">Docs</a><a href="blog.html" aria-current="page">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="sh-gh" href="https://github.com/ktruby-oss/DDLSim-Lab" rel="noopener">GitHub</a></nav>
+  </div>
+</header>
 
 
   <main>
@@ -2149,7 +2051,7 @@
               class="button button-primary">
 
               <span class="icon">
-                <i class="fas fa-book-open"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="book-open" class="svg-inline--fa fa-book-open fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M542.22 32.05c-54.8 3.11-163.72 14.43-230.96 55.59-4.64 2.84-7.27 7.89-7.27 13.17v363.87c0 11.55 12.63 18.85 23.28 13.49 69.18-34.82 169.23-44.32 218.7-46.92 16.89-.89 30.02-14.43 30.02-30.66V62.75c.01-17.71-15.35-31.74-33.77-30.7zM264.73 87.64C197.5 46.48 88.58 35.17 33.78 32.05 15.36 31.01 0 45.04 0 62.75V400.6c0 16.24 13.13 29.78 30.02 30.66 49.49 2.6 149.59 12.11 218.77 46.95 10.62 5.35 23.21-1.94 23.21-13.46V100.63c0-5.29-2.62-10.14-7.27-12.99z"></path></svg>
               </span>
 
               <span>
@@ -2164,7 +2066,7 @@
               class="button button-ghost">
 
               <span class="icon">
-                <i class="fas fa-flask"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="flask" class="svg-inline--fa fa-flask fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M437.2 403.5L320 215V64h8c13.3 0 24-10.7 24-24V24c0-13.3-10.7-24-24-24H120c-13.3 0-24 10.7-24 24v16c0 13.3 10.7 24 24 24h8v151L10.8 403.5C-18.5 450.6 15.3 512 70.9 512h306.2c55.7 0 89.4-61.5 60.1-108.5zM137.9 320l48.2-77.6c3.7-5.2 5.8-11.6 5.8-18.4V64h64v160c0 6.9 2.2 13.2 5.8 18.4l48.2 77.6h-172z"></path></svg>
               </span>
 
               <span>
@@ -2285,7 +2187,7 @@
 
           <div class="search-box">
 
-            <i class="fas fa-search"></i>
+            <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
 
             <input
               id="postSearch"
@@ -2301,7 +2203,7 @@
             class="post-count"
             id="postCount">
 
-            4 research posts
+            3 research directions
 
           </div>
 
@@ -2318,7 +2220,7 @@
 
             <div class="featured-label">
 
-              <i class="fas fa-star"></i>
+              <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class="svg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>
 
               FEATURED: V1 RESULTS
 
@@ -2367,7 +2269,7 @@
               </span>
 
               <span class="icon">
-                <i class="fas fa-arrow-right"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-right" class="svg-inline--fa fa-arrow-right fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>
               </span>
 
             </button>
@@ -2395,9 +2297,7 @@
 
               <div class="post-card-top">
 
-                <i
-                  class="fas fa-layer-group post-icon">
-                </i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="layer-group" class="post-icon svg-inline--fa fa-layer-group fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"></path></svg>
 
               </div>
 
@@ -2436,7 +2336,7 @@
                 <div class="post-footer">
 
                   <span class="read-time">
-                    <i class="far fa-clock"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg>
                     1 min read
                   </span>
 
@@ -2448,7 +2348,7 @@
 
                     Read more
 
-                    <i class="fas fa-arrow-right"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-right" class="svg-inline--fa fa-arrow-right fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>
 
                   </a>
 
@@ -2472,9 +2372,7 @@
 
               <div class="post-card-top">
 
-                <i
-                  class="fas fa-play-circle post-icon">
-                </i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="play-circle" class="post-icon svg-inline--fa fa-play-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm115.7 272l-176 101c-15.8 8.8-35.7-2.5-35.7-21V152c0-18.4 19.8-29.8 35.7-21l176 107c16.4 9.2 16.4 32.9 0 42z"></path></svg>
 
               </div>
 
@@ -2513,7 +2411,7 @@
                 <div class="post-footer">
 
                   <span class="read-time">
-                    <i class="far fa-clock"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg>
                     1 min read
                   </span>
 
@@ -2525,7 +2423,7 @@
 
                     Read more
 
-                    <i class="fas fa-arrow-right"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-right" class="svg-inline--fa fa-arrow-right fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>
 
                   </a>
 
@@ -2549,9 +2447,7 @@
 
               <div class="post-card-top">
 
-                <i
-                  class="fas fa-cloud post-icon">
-                </i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="cloud" class="post-icon svg-inline--fa fa-cloud fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path fill="currentColor" d="M537.6 226.6c4.1-10.7 6.4-22.4 6.4-34.6 0-53-43-96-96-96-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32c-88.4 0-160 71.6-160 160 0 2.7.1 5.4.2 8.1C40.2 219.8 0 273.2 0 336c0 79.5 64.5 144 144 144h368c70.7 0 128-57.3 128-128 0-61.9-44-113.6-102.4-125.4z"></path></svg>
 
               </div>
 
@@ -2590,7 +2486,7 @@
                 <div class="post-footer">
 
                   <span class="read-time">
-                    <i class="far fa-clock"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg>
                     1 min read
                   </span>
 
@@ -2602,7 +2498,7 @@
 
                     Read more
 
-                    <i class="fas fa-arrow-right"></i>
+                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-right" class="svg-inline--fa fa-arrow-right fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>
 
                   </a>
 
@@ -2624,7 +2520,7 @@
           id="emptyState"
           class="empty-state">
 
-          <i class="fas fa-search"></i>
+          <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
 
           <h3 class="title is-5">
             No research notes found
@@ -2667,7 +2563,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-shield-alt"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shield-alt" class="svg-inline--fa fa-shield-alt fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3zM256.1 446.3l-.1-381 175.9 73.3c-3.3 151.4-82.1 261.1-175.8 307.7z"></path></svg>
               </div>
 
               <h3>
@@ -2690,7 +2586,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-brain"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="brain" class="svg-inline--fa fa-brain fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M208 0c-29.9 0-54.7 20.5-61.8 48.2-.8 0-1.4-.2-2.2-.2-35.3 0-64 28.7-64 64 0 4.8.6 9.5 1.7 14C52.5 138 32 166.6 32 200c0 12.6 3.2 24.3 8.3 34.9C16.3 248.7 0 274.3 0 304c0 33.3 20.4 61.9 49.4 73.9-.9 4.6-1.4 9.3-1.4 14.1 0 39.8 32.2 72 72 72 4.1 0 8.1-.5 12-1.2 9.6 28.5 36.2 49.2 68 49.2 39.8 0 72-32.2 72-72V64c0-35.3-28.7-64-64-64zm368 304c0-29.7-16.3-55.3-40.3-69.1 5.2-10.6 8.3-22.3 8.3-34.9 0-33.4-20.5-62-49.7-74 1-4.5 1.7-9.2 1.7-14 0-35.3-28.7-64-64-64-.8 0-1.5.2-2.2.2C422.7 20.5 397.9 0 368 0c-35.3 0-64 28.6-64 64v376c0 39.8 32.2 72 72 72 31.8 0 58.4-20.7 68-49.2 3.9.7 7.9 1.2 12 1.2 39.8 0 72-32.2 72-72 0-4.8-.5-9.5-1.4-14.1 29-12 49.4-40.6 49.4-73.9z"></path></svg>
               </div>
 
               <h3>
@@ -2713,7 +2609,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-network-wired"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="network-wired" class="svg-inline--fa fa-network-wired fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path fill="currentColor" d="M640 264v-16c0-8.84-7.16-16-16-16H344v-40h72c17.67 0 32-14.33 32-32V32c0-17.67-14.33-32-32-32H224c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h72v40H16c-8.84 0-16 7.16-16 16v16c0 8.84 7.16 16 16 16h104v40H64c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h160c17.67 0 32-14.33 32-32V352c0-17.67-14.33-32-32-32h-56v-40h304v40h-56c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h160c17.67 0 32-14.33 32-32V352c0-17.67-14.33-32-32-32h-56v-40h104c8.84 0 16-7.16 16-16zM256 128V64h128v64H256zm-64 320H96v-64h96v64zm352 0h-96v-64h96v64z"></path></svg>
               </div>
 
               <h3>
@@ -2736,7 +2632,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-microchip"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="microchip" class="svg-inline--fa fa-microchip fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M416 48v416c0 26.51-21.49 48-48 48H144c-26.51 0-48-21.49-48-48V48c0-26.51 21.49-48 48-48h224c26.51 0 48 21.49 48 48zm96 58v12a6 6 0 0 1-6 6h-18v6a6 6 0 0 1-6 6h-42V88h42a6 6 0 0 1 6 6v6h18a6 6 0 0 1 6 6zm0 96v12a6 6 0 0 1-6 6h-18v6a6 6 0 0 1-6 6h-42v-48h42a6 6 0 0 1 6 6v6h18a6 6 0 0 1 6 6zm0 96v12a6 6 0 0 1-6 6h-18v6a6 6 0 0 1-6 6h-42v-48h42a6 6 0 0 1 6 6v6h18a6 6 0 0 1 6 6zm0 96v12a6 6 0 0 1-6 6h-18v6a6 6 0 0 1-6 6h-42v-48h42a6 6 0 0 1 6 6v6h18a6 6 0 0 1 6 6zM30 376h42v48H30a6 6 0 0 1-6-6v-6H6a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6h18v-6a6 6 0 0 1 6-6zm0-96h42v48H30a6 6 0 0 1-6-6v-6H6a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6h18v-6a6 6 0 0 1 6-6zm0-96h42v48H30a6 6 0 0 1-6-6v-6H6a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6h18v-6a6 6 0 0 1 6-6zm0-96h42v48H30a6 6 0 0 1-6-6v-6H6a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6h18v-6a6 6 0 0 1 6-6z"></path></svg>
               </div>
 
               <h3>
@@ -2759,7 +2655,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-project-diagram"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="project-diagram" class="svg-inline--fa fa-project-diagram fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path fill="currentColor" d="M384 320H256c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h128c17.67 0 32-14.33 32-32V352c0-17.67-14.33-32-32-32zM192 32c0-17.67-14.33-32-32-32H32C14.33 0 0 14.33 0 32v128c0 17.67 14.33 32 32 32h95.72l73.16 128.04C211.98 300.98 232.4 288 256 288h.28L192 175.51V128h224V64H192V32zM608 0H480c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h128c17.67 0 32-14.33 32-32V32c0-17.67-14.33-32-32-32z"></path></svg>
               </div>
 
               <h3>
@@ -2781,7 +2677,7 @@
             <div class="topic-card">
 
               <div class="topic-card-icon">
-                <i class="fas fa-chart-line"></i>
+                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chart-line" class="svg-inline--fa fa-chart-line fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M496 384H64V80c0-8.84-7.16-16-16-16H16C7.16 64 0 71.16 0 80v336c0 17.67 14.33 32 32 32h464c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16zM464 96H345.94c-21.38 0-32.09 25.85-16.97 40.97l32.4 32.4L288 242.75l-73.37-73.37c-12.5-12.5-32.76-12.5-45.25 0l-68.69 68.69c-6.25 6.25-6.25 16.38 0 22.63l22.62 22.62c6.25 6.25 16.38 6.25 22.63 0L192 237.25l73.37 73.37c12.5 12.5 32.76 12.5 45.25 0l96-96 32.4 32.4c15.12 15.12 40.97 4.41 40.97-16.97V112c.01-8.84-7.15-16-15.99-16z"></path></svg>
               </div>
 
               <h3>
@@ -2839,7 +2735,7 @@
             class="button button-primary">
 
             <span class="icon">
-              <i class="fas fa-flask"></i>
+              <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="flask" class="svg-inline--fa fa-flask fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M437.2 403.5L320 215V64h8c13.3 0 24-10.7 24-24V24c0-13.3-10.7-24-24-24H120c-13.3 0-24 10.7-24 24v16c0 13.3 10.7 24 24 24h8v151L10.8 403.5C-18.5 450.6 15.3 512 70.9 512h306.2c55.7 0 89.4-61.5 60.1-108.5zM137.9 320l48.2-77.6c3.7-5.2 5.8-11.6 5.8-18.4V64h64v160c0 6.9 2.2 13.2 5.8 18.4l48.2 77.6h-172z"></path></svg>
             </span>
 
             <span>
@@ -2854,7 +2750,7 @@
             class="button button-ghost">
 
             <span class="icon">
-              <i class="fas fa-book"></i>
+              <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="book" class="svg-inline--fa fa-book fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M448 360V24c0-13.3-10.7-24-24-24H96C43 0 0 43 0 96v320c0 53 43 96 96 96h328c13.3 0 24-10.7 24-24v-16c0-7.5-3.5-14.3-8.9-18.7-4.2-15.4-4.2-59.3 0-74.7 5.4-4.3 8.9-11.1 8.9-18.6zM128 134c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm0 64c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm253.4 250H96c-17.7 0-32-14.3-32-32 0-17.6 14.4-32 32-32h285.4c-1.9 17.1-1.9 46.9 0 64z"></path></svg>
             </span>
 
             <span>
@@ -2871,7 +2767,7 @@
             class="button button-ghost">
 
             <span class="icon">
-              <i class="fab fa-github"></i>
+              <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="github" class="svg-inline--fa fa-github fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg>
             </span>
 
             <span>
@@ -2894,73 +2790,15 @@
        FOOTER
   ======================================= -->
 
-  <footer>
-
-    <div class="container">
-
-      <div class="columns is-vcentered">
-
-
-        <div class="column">
-
-          <div class="footer-brand">
-            DDLSim-Lab
-          </div>
-
-          <p class="mt-2">
-            Open-source research infrastructure
-            for distributed deep learning systems.
-          </p>
-
-        </div>
-
-
-        <div
-          class="column
-                 has-text-right
-                 footer-links">
-
-          <a href="index.html">
-            Home
-          </a>
-
-          <a href="about.html">
-            About
-          </a>
-
-          <a href="research.html">
-            Research
-          </a>
-
-          <a href="documentation.html">
-            Docs
-          </a>
-
-          <a href="contact.html">
-            Contact
-          </a>
-
-        </div>
-
-
-      </div>
-
-
-      <div
-        class="mt-5 pt-4"
-        style="
-          border-top:1px solid rgba(255,255,255,.06);
-          font-size:.78rem;
-        ">
-
-        © 2026 DDLSim-Lab.
-        Open-source research project.
-
-      </div>
-
-    </div>
-
-  </footer>
+  <footer class="sf">
+  <div class="sf-in">
+    <div class="sf-about"><img src="static/brand/logo-light.svg" alt="DDLSim-Lab" width="220" height="50" loading="lazy"><p>Open-source research on how network conditions affect distributed deep learning.</p></div>
+    <div><h2>Research</h2><a href="research.html">Research</a><a href="results.html">v1 results</a><a href="blog.html">Research notes</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/tree/main/results/v1">Raw data</a></div>
+    <div><h2>Resources</h2><a href="documentation.html">Documentation</a><a href="https://github.com/ktruby-oss/DDLSim-Lab">Source code</a><a href="documentation.html#citation">How to cite</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/LICENSE">License (MIT)</a></div>
+    <div><h2>Project</h2><a href="about.html">About</a><a href="about.html#contributors">Contributors</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/CONTRIBUTING.md">Contribute</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="sf-base">© 2025–2026 DDLSim-Lab · Released under the MIT License</div>
+</footer>
 
 
   <!-- ======================================
@@ -2973,7 +2811,7 @@
     id="backTop"
     aria-label="Back to top">
 
-    <i class="fas fa-arrow-up"></i>
+    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-up" class="svg-inline--fa fa-arrow-up fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"></path></svg>
 
   </a>
 
@@ -3004,7 +2842,7 @@
           id="modalClose"
           aria-label="Close article">
 
-          <i class="fas fa-times"></i>
+          <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="times" class="svg-inline--fa fa-times fa-w-11" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path fill="currentColor" d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg>
 
         </button>
 
@@ -3457,8 +3295,8 @@
             visible +
             (
               visible === 1
-                ? " research post"
-                : " research posts"
+                ? " research direction"
+                : " research directions"
             );
 
 

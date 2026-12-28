@@ -16,3 +16,4 @@
 .ddl-person strong{display:block;color:#172033;font-size:1.15rem}
 .ddl-person p{margin:6px 0 10px;font-size:.92rem}
 .ddl-pre{background:#0b1220;color:#e2e8f0;border-radius:12px;padding:16px 18px;margin:8px 0 18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem}
+.ddl-add video{height:auto;aspect-ratio:16/9}

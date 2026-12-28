@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v1 Results: What Network Faults Cost Distributed Training | DDLSim-Lab</title>
+  <meta name="description" content="Measured PyTorch DDP step times under 50 ms delay, 2% packet loss, a 20 Mbit/s limit and combined faults, with method, limits and reproduction steps.">
+  <link rel="canonical" href="https://ktruby-oss.github.io/DDLSIM/results.html">
+  <meta name="theme-color" content="#0b2545">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DDLSim-Lab">
+  <meta property="og:title" content="v1 Results: What Network Faults Cost Distributed Training | DDLSim-Lab">
+  <meta property="og:description" content="Measured PyTorch DDP step times under 50 ms delay, 2% packet loss, a 20 Mbit/s limit and combined faults, with method, limits and reproduction steps.">
+  <meta property="og:url" content="https://ktruby-oss.github.io/DDLSIM/results.html">
+  <meta property="og:image" content="https://ktruby-oss.github.io/DDLSIM/static/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDLSim-Lab: what network faults cost distributed deep learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="v1 Results: What Network Faults Cost Distributed Training | DDLSim-Lab">
+  <meta name="twitter:description" content="Measured PyTorch DDP step times under 50 ms delay, 2% packet loss, a 20 Mbit/s limit and combined faults, with method, limits and reproduction steps.">
+  <meta name="twitter:image" content="https://ktruby-oss.github.io/DDLSIM/static/brand/og-image.jpg">
+  <link rel="icon" href="static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ktruby-oss.github.io/DDLSIM/#organization", "name": "DDLSim-Lab", "url": "https://ktruby-oss.github.io/DDLSIM/", "logo": "https://ktruby-oss.github.io/DDLSIM/static/brand/icon-512.png", "email": "kaitlyn.truby@keemail.me", "sameAs": ["https://github.com/ktruby-oss/DDLSim-Lab", "https://github.com/ktruby-oss/DDLSIM"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ktruby-oss.github.io/DDLSIM/"}, {"@type": "ListItem", "position": 2, "name": "Results", "item": "https://ktruby-oss.github.io/DDLSIM/results.html"}]}, {"@type": "TechArticle", "headline": "v1 results: what network faults cost distributed training", "description": "Measured PyTorch DDP step times under 50 ms delay, 2% packet loss, a 20 Mbit/s limit and combined faults, with method, limits and reproduction steps.", "datePublished": "2026-12-28", "author": {"@id": "https://ktruby-oss.github.io/DDLSIM/#organization"}, "image": "https://ktruby-oss.github.io/DDLSIM/static/brand/og-image.jpg", "mainEntityOfPage": "https://ktruby-oss.github.io/DDLSIM/results.html"}, {"@type": "VideoObject", "name": "What does a bad network cost distributed training?", "description": "Technical research explainer: testbed, findings, limits and future directions.", "contentUrl": "https://ktruby-oss.github.io/DDLSIM/static/videos/ddlsim_research.mp4", "thumbnailUrl": "https://ktruby-oss.github.io/DDLSIM/static/images/research-poster.jpg", "uploadDate": "2026-12-28", "duration": "PT1M48S", "publisher": {"@id": "https://ktruby-oss.github.io/DDLSIM/#organization"}}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/icons.css">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/ddl-add.css">
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-logo" href="index.html"><img src="static/brand/logo-light.svg" alt="DDLSim-Lab, distributed learning systems" width="200" height="45"></a>
+    <button class="sh-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sh-nav" onclick="var n=document.getElementById('sh-nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <nav id="sh-nav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="results.html" aria-current="page">Results</a><a href="documentation.html">Docs</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="sh-gh" href="https://github.com/ktruby-oss/DDLSim-Lab" rel="noopener">GitHub</a></nav>
+  </div>
+</header>
+<main>
+<section class="page-hero"><div><p class="kicker">Technical report · v1 · December 2026</p>
+<h1>What network faults cost distributed training</h1>
+<p>Measured PyTorch DDP step time under controlled delay, packet loss and bandwidth limits.</p></div></section>
+<article class="ddl-add prose">
+<h2>Summary</h2>
+<ul><li>50 ms of delay per node took the median training step from 2.33 ms to 203 ms.</li>
+<li>2% packet loss per node barely moved the median (3.07 ms) but raised the 95th percentile from 4.24 ms to 131 ms.</li>
+<li>Combined faults (30 ms delay, 5 ms jitter, 1% loss, 50 Mbit/s) gave a median step of 1535 ms.</li></ul>
+<video controls playsinline preload="none" width="1280" height="720" poster="static/images/research-poster.jpg" aria-label="Research explainer video"><source src="static/videos/ddlsim_research.mp4" type="video/mp4"></video>
+<h2>Setup</h2>
+<p>Two nodes (Linux network namespaces joined by veth and a bridge) on one virtual machine with 1 CPU, kernel 7.3.4, Python 3.10.12, PyTorch 2.7.1 (CPU). tc/netem shapes each node's outgoing traffic. 3 repetitions per scenario, seed 42, 340 kB of gradients, 30 measured DDP steps per repetition.</p>
+<h2>Headline medians</h2>
+<div class="ddl-scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">RTT (ms)</th><th scope="col">Ping loss (%)</th><th scope="col">TCP goodput (Mbit/s)</th><th scope="col">DDP step (ms)</th><th scope="col">DDP step P95 (ms)</th></tr></thead><tbody><tr><td>baseline</td><td>0.059</td><td>0</td><td>6873</td><td>2.33</td><td>4.24</td></tr><tr><td>high_latency (50 ms per node)</td><td>100</td><td>0</td><td>16.8</td><td>203</td><td>205</td></tr><tr><td>packet_loss (2% per node)</td><td>0.051</td><td>5.5</td><td>97.0</td><td>3.07</td><td>131</td></tr><tr><td>limited_bandwidth (20 Mbit/s)</td><td>0.141</td><td>0</td><td>19.1</td><td>148</td><td>153</td></tr><tr><td>combined (30 ms, 5 ms jitter, 1% loss, 50 Mbit/s)</td><td>60</td><td>2</td><td>1.99</td><td>1535</td><td>2174</td></tr></tbody></table></div>
+<p>In the outage and recovery scenario, a 2 s link cut inside an 8 s window lost 20 of 80 pings in each of the 3 repetitions, and replies resumed after restore.</p>
+<h2>Scope and limits</h2>
+<p>These are single-host emulated links with CPU training on synthetic data. They describe network effects, not multi-machine hardware performance. Planned: physical multi-machine measurements, larger models and node counts, GPU workloads and multi-node Kubernetes runs.</p>
+<h2>Reproduce</h2>
+<pre class="ddl-pre">python -m ddlsim run --config configs/v1_benchmark.json --out results/reproduce
+python -m ddlsim compare results/v1 results/reproduce</pre>
+<p>Absolute numbers will differ on other hardware, and loss scenarios vary between runs. <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/results-v1.md">Full method</a> · <a href="https://github.com/ktruby-oss/DDLSim-Lab/tree/main/results/v1">Raw data and charts</a> · <a href="documentation.html#citation">How to cite</a></p>
+</article>
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-about"><img src="static/brand/logo-light.svg" alt="DDLSim-Lab" width="220" height="50" loading="lazy"><p>Open-source research on how network conditions affect distributed deep learning.</p></div>
+    <div><h2>Research</h2><a href="research.html">Research</a><a href="results.html">v1 results</a><a href="blog.html">Research notes</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/tree/main/results/v1">Raw data</a></div>
+    <div><h2>Resources</h2><a href="documentation.html">Documentation</a><a href="https://github.com/ktruby-oss/DDLSim-Lab">Source code</a><a href="documentation.html#citation">How to cite</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/LICENSE">License (MIT)</a></div>
+    <div><h2>Project</h2><a href="about.html">About</a><a href="about.html#contributors">Contributors</a><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/CONTRIBUTING.md">Contribute</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="sf-base">© 2025–2026 DDLSim-Lab · Released under the MIT License</div>
+</footer>
+</body>
+</html>

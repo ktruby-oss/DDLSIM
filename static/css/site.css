@@ -1,0 +1,38 @@
+
+/* Site-wide institutional theme. Loaded last so it overrides page styles. */
+:root{--ink:#0b2545;--blue:#1d6fd8;--line:#dde3ec;--serif:"Source Serif 4",Georgia,serif}
+body{background:#f7f8fa;font-family:Inter,system-ui,sans-serif}
+h1,h2,h1.title,h2.section-title,.section-heading h2{font-family:var(--serif)!important;letter-spacing:-.01em!important}
+.reading-progress,.hero-grid,.hero-glow,.hero-orbit,.hero-orb,.network,.status-dot{display:none!important}
+.hero,.about-hero,.research-hero,.blog-hero,.docs-hero,.contact-hero,.page-hero{background:var(--ink)!important;min-height:0!important}
+.hero::before,.hero::after,.about-hero::before,.about-hero::after,.research-hero::before,.blog-hero::before,.blog-hero::after,.docs-hero::before,.contact-hero::before{display:none!important}
+.hero-body,.about-hero-body,.hero-body-custom,.research-hero .hero-content,.docs-hero .hero-content,.contact-hero .hero-content{padding-top:64px!important;padding-bottom:64px!important}
+[class*="hero"] h1{font-size:clamp(2rem,4.2vw,3.2rem)!important;line-height:1.15!important;font-weight:700!important;color:#fff!important}
+[class*="hero"] h1 span{background:none!important;-webkit-text-fill-color:#9cc4f8!important;color:#9cc4f8!important}
+.eyebrow{background:none!important;border:0!important;padding-left:0!important;padding-right:0!important;color:#9cc4f8!important}
+.button{border-radius:6px!important;box-shadow:none!important;transform:none!important}
+.button-primary{background:var(--blue)!important;border-color:var(--blue)!important}
+article,[class*="card"],[class*="-box"],.quick-nav,.sidebar-card{border-radius:8px!important}
+article:hover,[class*="card"]:hover{transform:none!important}
+.research-card::after,.welcome-card::after,.featured-post::after,.call-card::before,.collaboration-card::before,.docs-cta::before{display:none!important}
+.sh{position:sticky;top:0;z-index:9500;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)}
+.sh-in{max-width:1180px;margin:0 auto;padding:0 20px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sh-logo{display:flex}.sh-logo img{width:200px;height:auto}
+#sh-nav{display:flex;align-items:center;gap:4px}
+#sh-nav a{color:#d7e0ee;font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:6px}
+#sh-nav a:hover,#sh-nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+#sh-nav a.sh-gh{border:1px solid rgba(255,255,255,.3);margin-left:8px}
+.sh-btn{display:none;background:none;border:0;padding:10px;cursor:pointer}.sh-btn span{display:block;width:22px;height:2px;background:#fff;margin:5px 0}
+@media(max-width:920px){.sh-btn{display:block}#sh-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:14px}#sh-nav.open{display:flex}#sh-nav a.sh-gh{margin:6px 0 0;text-align:center}}
+.sf{background:#08192f!important;color:#b9c7db;margin:0!important;padding:48px 20px 24px!important;text-align:left}
+.sf-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.sf img{width:220px;height:auto;margin-bottom:14px}.sf p{max-width:320px;color:#b9c7db}
+.sf h2{font-family:Inter,sans-serif!important;font-size:.78rem!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase;color:#fff!important;margin:0 0 12px!important}
+.sf a{display:block;color:#b9c7db;padding:4px 0;font-size:.92rem}.sf a:hover{color:#fff}
+.sf-base{max-width:1140px;margin:32px auto 0;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:.84rem}
+@media(max-width:760px){.sf-in{grid-template-columns:1fr 1fr}.sf-about{grid-column:1/-1}}
+.page-hero{padding:56px 24px;text-align:center;color:#c9d5e8}.page-hero p{color:#c9d5e8;margin-top:12px}.page-hero a{color:#fff;text-decoration:underline}
+.page-hero .kicker{color:#9cc4f8;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.prose{max-width:860px!important;color:#172033}.prose h2{margin:36px 0 12px!important;font-size:1.6rem!important}.prose ul{list-style:disc;padding-left:22px;margin-bottom:24px}.prose li{margin:6px 0}.prose video{margin:8px 0}
+h1{text-wrap:balance}
+.search-box{position:relative}.search-box>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:2;color:#64748b}.search-box input{padding-left:44px}
