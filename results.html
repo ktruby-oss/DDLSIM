@@ -52,8 +52,10 @@
 <li>Combined faults (30 ms delay, 5 ms jitter, 1% loss, 50 Mbit/s) gave a median step of 1535 ms.</li></ul>
 <video controls playsinline preload="none" width="1280" height="720" poster="static/images/research-poster.jpg" aria-label="Research explainer video"><source src="static/videos/ddlsim_research.mp4" type="video/mp4"></video>
 <h2>Setup</h2>
+<figure class="fig"><img src="static/illus/testbed.svg" alt="Testbed: node0 and node1 joined by a bridge, netem on each node" width="900" height="300" loading="lazy"><figcaption>Figure. The v1 testbed.</figcaption></figure>
 <p>Two nodes (Linux network namespaces joined by veth and a bridge) on one virtual machine with 1 CPU, kernel 7.3.4, Python 3.10.12, PyTorch 2.7.1 (CPU). tc/netem shapes each node's outgoing traffic. 3 repetitions per scenario, seed 42, 340 kB of gradients, 30 measured DDP steps per repetition.</p>
 <h2>Headline medians</h2>
+<figure class="fig"><img src="static/illus/results.svg" alt="Bar chart of median training step time per scenario" width="640" height="360" loading="lazy"><figcaption>Figure. Median step time by scenario.</figcaption></figure>
 <div class="ddl-scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">RTT (ms)</th><th scope="col">Ping loss (%)</th><th scope="col">TCP goodput (Mbit/s)</th><th scope="col">DDP step (ms)</th><th scope="col">DDP step P95 (ms)</th></tr></thead><tbody><tr><td>baseline</td><td>0.059</td><td>0</td><td>6873</td><td>2.33</td><td>4.24</td></tr><tr><td>high_latency (50 ms per node)</td><td>100</td><td>0</td><td>16.8</td><td>203</td><td>205</td></tr><tr><td>packet_loss (2% per node)</td><td>0.051</td><td>5.5</td><td>97.0</td><td>3.07</td><td>131</td></tr><tr><td>limited_bandwidth (20 Mbit/s)</td><td>0.141</td><td>0</td><td>19.1</td><td>148</td><td>153</td></tr><tr><td>combined (30 ms, 5 ms jitter, 1% loss, 50 Mbit/s)</td><td>60</td><td>2</td><td>1.99</td><td>1535</td><td>2174</td></tr></tbody></table></div>
 <p>In the outage and recovery scenario, a 2 s link cut inside an 8 s window lost 20 of 80 pings in each of the 3 repetitions, and replies resumed after restore.</p>
 <h2>Scope and limits</h2>
@@ -73,5 +75,6 @@ python -m ddlsim compare results/v1 results/reproduce</pre>
   </div>
   <div class="sf-base">© 2025–2026 DDLSim-Lab · Released under the MIT License</div>
 </footer>
+<script src="static/js/motion.js" defer></script>
 </body>
 </html>

@@ -36,3 +36,27 @@ article:hover,[class*="card"]:hover{transform:none!important}
 .prose{max-width:860px!important;color:#172033}.prose h2{margin:36px 0 12px!important;font-size:1.6rem!important}.prose ul{list-style:disc;padding-left:22px;margin-bottom:24px}.prose li{margin:6px 0}.prose video{margin:8px 0}
 h1{text-wrap:balance}
 .search-box{position:relative}.search-box>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:2;color:#64748b}.search-box input{padding-left:44px}
+
+/* illustrations and motion */
+@view-transition{navigation:auto}
+.hero,.about-hero,.research-hero,.blog-hero,.docs-hero,.contact-hero,.page-hero{background:var(--ink) url(../illus/hero-net.svg) right -90px center/560px no-repeat!important}
+.post-card .post-card-top{height:auto!important;aspect-ratio:16/9;padding:0;overflow:hidden;background:var(--ink)!important}
+.post-card-top::before{display:none!important}
+.post-card-top img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.post-card:hover .post-card-top img{transform:scale(1.04)}
+.featured-post{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--ink)!important}
+.featured-post .featured-content{order:1}.featured-art{order:2;padding:24px}.featured-art img{width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.14);border-radius:8px}
+.fig{margin:24px 0}.fig img{width:100%;height:auto;display:block;border-radius:8px}.fig figcaption{font-size:.86rem;color:#64748b;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 24px}
+.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:18px}
+.stat b{display:block;font:700 1.9rem var(--serif);color:var(--ink)}.stat span{font-size:.86rem;color:#64748b}
+.stat:last-child{border-top-color:#e08a2e}
+.post-card,.research-card,.track-card,.doc-card,.ddl-person,.stat{transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease}
+.post-card:hover,.research-card:hover,.ddl-person:hover,.stat:hover{transform:translateY(-4px)!important;box-shadow:0 16px 36px rgba(11,37,69,.14)!important}
+#sh-nav a:not(.sh-gh){position:relative}#sh-nav a:not(.sh-gh)::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:#5aa2f5;transform:scaleX(0);transition:transform .25s ease}
+#sh-nav a:not(.sh-gh):hover::after,#sh-nav a[aria-current]::after{transform:scaleX(1)}
+.button{transition:background-color .2s ease,transform .2s ease!important}.button:hover{transform:translateY(-1px)!important}
+.m-wait{opacity:0;translate:0 18px}.m-wait.m-in{opacity:1;translate:0 0;transition:opacity .6s ease var(--d),translate .6s ease var(--d),transform .25s ease,box-shadow .25s ease}
+@media(max-width:900px){.featured-post{grid-template-columns:1fr}.featured-art{order:0;padding:14px 14px 0}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.about-hero,.research-hero,.blog-hero,.docs-hero,.contact-hero,.page-hero{background-image:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

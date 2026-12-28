@@ -2627,6 +2627,7 @@
 <section class="ddl-add" id="results">
   <h2>v1 results</h2>
   <p>PyTorch DDP training step time, measured on two emulated nodes on one CPU.</p>
+  <div class="stats"><div class="stat"><b>2.33 ms</b><span>median step on a healthy link</span></div><div class="stat"><b>203 ms</b><span>with 50 ms delay per node</span></div><div class="stat"><b>131 ms</b><span>95th percentile with 2% loss</span></div><div class="stat"><b>1535 ms</b><span>median with combined faults</span></div></div>
   <div class="ddl-scroll"><table><tr><th>Scenario</th><th>Median step (ms)</th><th>P95 (ms)</th></tr>
   <tr><td>Baseline</td><td>2.33</td><td>4.24</td></tr>
   <tr><td>50 ms delay per node</td><td>203</td><td>205</td></tr>
@@ -3139,5 +3140,6 @@
 
   </script>
 
+<script src="static/js/motion.js" defer></script>
 </body>
 </html>
