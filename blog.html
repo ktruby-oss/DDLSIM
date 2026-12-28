@@ -1963,6 +1963,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="static/css/ddl-add.css">
 </head>
 
 
@@ -2273,9 +2274,7 @@
 
         <p class="section-description mt-4">
 
-          Explore recent technical work covering
-          distributed-system failures, intelligent
-          scheduling and realistic edge AI simulation.
+          Our measured v1 results, and the research directions we want to explore next.
 
         </p>
 
@@ -2302,7 +2301,7 @@
             class="post-count"
             id="postCount">
 
-            3 research posts
+            4 research posts
 
           </div>
 
@@ -2313,7 +2312,7 @@
 
         <article
           class="featured-post"
-          data-category="fault resilience">
+          data-category="fault">
 
           <div class="featured-content">
 
@@ -2321,34 +2320,25 @@
 
               <i class="fas fa-star"></i>
 
-              FEATURED RESEARCH NOTE
+              FEATURED: V1 RESULTS
 
             </div>
 
 
             <h2 class="featured-title">
 
-              Advances in Fault Injection Techniques
-              for Distributed AI Systems
+              v1 Results: What Network Faults Cost Distributed Training
 
             </h2>
 
 
-            <p class="featured-excerpt">
-
-              DDLSim-Lab's fault injection capabilities
-              have been expanded to support more
-              sophisticated distributed-system failure
-              models, including Byzantine behavior,
-              network partitions and cascading failures.
-
-            </p>
+            <p class="featured-excerpt">On two emulated nodes, 50 ms of delay per node took the median training step from 2.33 ms to 203 ms, and 2% packet loss pushed the 95th percentile to 131 ms. Watch the research video and see the method.</p>
 
 
             <div class="featured-meta">
 
               <span>
-                March 20, 2026
+                December 2026
               </span>
 
               <span>•</span>
@@ -2362,7 +2352,7 @@
               </span>
 
               <span class="featured-tag">
-                AI Resilience
+                Measurements
               </span>
 
             </div>
@@ -2370,7 +2360,7 @@
 
             <button
               class="button button-primary featured-button read-post"
-              data-post="post1">
+              data-post="v1">
 
               <span>
                 Read research note
@@ -2399,7 +2389,7 @@
           <div
             class="column is-one-third post-item"
             data-category="fault resilience"
-            data-title="Advances in Fault Injection Techniques for Distributed AI Systems">
+            data-title="Research Direction: Advanced Failure Models">
 
             <article class="post-card fault">
 
@@ -2417,7 +2407,7 @@
                 <div class="post-meta">
 
                   <span>
-                    Mar 20, 2026
+                    Planned
                   </span>
 
                   <span>•</span>
@@ -2435,34 +2425,19 @@
 
                 <h3 class="post-title">
 
-                  Advances in Fault Injection Techniques
-                  for Distributed AI Systems
+                  Research Direction: Advanced Failure Models
 
                 </h3>
 
 
-                <p class="post-excerpt">
-
-                  In our latest research, we've enhanced
-                  DDLSim-Lab's fault injection capabilities
-                  to support more sophisticated failure
-                  models. Beyond traditional latency and
-                  packet loss, we now simulate Byzantine
-                  failures, network partitions and cascading
-                  failures.
-
-                  These advanced fault models enable
-                  researchers to test distributed training
-                  algorithms under adverse conditions.
-
-                </p>
+                <p class="post-excerpt">We want to go beyond delay and packet loss to Byzantine failures, network partitions and cascading failures, and study how training holds up. This is planned research, not a current feature.</p>
 
 
                 <div class="post-footer">
 
                   <span class="read-time">
                     <i class="far fa-clock"></i>
-                    6 min read
+                    1 min read
                   </span>
 
 
@@ -2491,7 +2466,7 @@
           <div
             class="column is-one-third post-item"
             data-category="schedule"
-            data-title="AI-Driven Scheduling for Heterogeneous Edge-Cloud Training">
+            data-title="Research Direction: Learned Scheduling for Edge-Cloud Training">
 
             <article class="post-card schedule">
 
@@ -2509,7 +2484,7 @@
                 <div class="post-meta">
 
                   <span>
-                    Mar 15, 2026
+                    Planned
                   </span>
 
                   <span>•</span>
@@ -2527,32 +2502,19 @@
 
                 <h3 class="post-title">
 
-                  AI-Driven Scheduling for
-                  Heterogeneous Edge-Cloud Training
+                  Research Direction: Learned Scheduling for Edge-Cloud Training
 
                 </h3>
 
 
-                <p class="post-excerpt">
-
-                  We've implemented a reinforcement
-                  learning framework within DDLSim-Lab
-                  that dynamically allocates computational
-                  and network resources across heterogeneous
-                  edge-cloud infrastructures.
-
-                  The system treats each node as an agent
-                  in a multi-agent reinforcement learning
-                  environment.
-
-                </p>
+                <p class="post-excerpt">We want to explore reinforcement learning that places work and allocates bandwidth across edge and cloud nodes. This is planned research, not a current feature.</p>
 
 
                 <div class="post-footer">
 
                   <span class="read-time">
                     <i class="far fa-clock"></i>
-                    7 min read
+                    1 min read
                   </span>
 
 
@@ -2581,7 +2543,7 @@
           <div
             class="column is-one-third post-item"
             data-category="edge federated"
-            data-title="Edge AI Simulation Enabling Realistic Federated Learning Experiments">
+            data-title="Research Direction: Federated Learning on Edge Devices">
 
             <article class="post-card edge">
 
@@ -2599,7 +2561,7 @@
                 <div class="post-meta">
 
                   <span>
-                    Mar 10, 2026
+                    Planned
                   </span>
 
                   <span>•</span>
@@ -2617,32 +2579,19 @@
 
                 <h3 class="post-title">
 
-                  Edge AI Simulation: Enabling Realistic
-                  Federated Learning Experiments
+                  Research Direction: Federated Learning on Edge Devices
 
                 </h3>
 
 
-                <p class="post-excerpt">
-
-                  DDLSim-Lab now supports realistic
-                  simulation of edge AI scenarios where
-                  constrained devices with intermittent
-                  connectivity participate in federated
-                  learning processes.
-
-                  Researchers can define custom device
-                  profiles representing real-world IoT
-                  deployments.
-
-                </p>
+                <p class="post-excerpt">We want to study federated learning with constrained devices and intermittent links. This is planned research, not a current feature.</p>
 
 
                 <div class="post-footer">
 
                   <span class="read-time">
                     <i class="far fa-clock"></i>
-                    7 min read
+                    1 min read
                   </span>
 
 
@@ -3578,170 +3527,43 @@
 
         const articles = {
 
-          post1: {
-
-            title:
-              "Advances in Fault Injection Techniques for Distributed AI Systems",
-
-            meta:
-              "March 20, 2026 • Fault Injection • AI Resilience",
-
+          v1: {
+            title: "v1 Results: What Network Faults Cost Distributed Training",
+            meta: "December 2026 • Measured results",
             body: `
-
-              <p>
-                In our latest research, we've enhanced
-                DDLSim-Lab's fault injection capabilities
-                to support more sophisticated failure
-                models.
-              </p>
-
-              <p>
-                Beyond traditional latency and packet
-                loss, we now simulate Byzantine failures
-                where nodes exhibit arbitrary behavior,
-                network partitions that split the cluster
-                into isolated segments, and cascading
-                failures where an initial fault triggers
-                a chain reaction across the system.
-              </p>
-
-              <p>
-                These advanced fault models enable
-                researchers to test the resilience of
-                distributed training algorithms under
-                realistic adverse conditions.
-              </p>
-
-              <p>
-                Our evaluation shows that traditional
-                synchronization-based approaches fail
-                under Byzantine faults, while newer
-                asynchronous and gradient correction
-                methods demonstrate improved robustness.
-              </p>
-
-              <p>
-                The project provides detailed metrics
-                on training convergence, accuracy
-                degradation and recovery time, allowing
-                comprehensive comparison of
-                fault-tolerance strategies.
-              </p>
-
+              <video controls playsinline preload="none" poster="static/images/research-poster.jpg" style="width:100%;border-radius:12px"><source src="static/videos/ddlsim_research.mp4" type="video/mp4"></video>
+              <p>Setup: two Linux network namespaces on one virtual machine with one CPU, tc/netem on each node, PyTorch DDP with 340 kB of gradients per step, three repetitions per scenario.</p>
+              <p>Median step time: 2.33 ms on a healthy link, 203 ms with 50 ms delay per node, 148 ms with a 20 Mbit/s limit and 1535 ms with combined faults. With 2% loss per node the median was 3.07 ms and the 95th percentile 131 ms.</p>
+              <p>These are network effects under emulation with synthetic data, not multi-machine hardware performance.</p>
+              <p><a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/results-v1.md">Full method and raw data</a></p>
             `
-
           },
 
+          post1: {
+            title: "Research Direction: Advanced Failure Models",
+            meta: "Future research direction • Fault Injection",
+            body: `
+              <p>We want to go beyond delay and packet loss to Byzantine failures, network partitions and cascading failures, and study how training holds up. This is planned research, not a current feature.</p>
+              <p>Questions we want to answer: how synchronous and asynchronous methods behave when some nodes send wrong updates or become unreachable, and what that costs in convergence and recovery time.</p>
+            `
+          },
 
           post2: {
-
-            title:
-              "AI-Driven Scheduling for Heterogeneous Edge-Cloud Training",
-
-            meta:
-              "March 15, 2026 • AI Scheduling • Edge Computing • Reinforcement Learning",
-
+            title: "Research Direction: Learned Scheduling for Edge-Cloud Training",
+            meta: "Future research direction • AI Scheduling",
             body: `
-
-              <p>
-                We've implemented a reinforcement
-                learning framework within DDLSim-Lab
-                that dynamically allocates computational
-                and network resources across
-                heterogeneous edge-cloud infrastructures.
-              </p>
-
-              <p>
-                The system treats each node as an agent
-                in a multi-agent reinforcement learning
-                environment, where agents learn to
-                optimize task placement based on
-                measurements of compute availability,
-                network latency and energy consumption.
-              </p>
-
-              <p>
-                Our experiments show that the
-                AI-driven scheduler reduces average
-                training completion time by 35 percent
-                compared to static partitioning, while
-                decreasing energy consumption by
-                22 percent through intelligent workload
-                placement.
-              </p>
-
-              <p>
-                The scheduler adapts to changing network
-                conditions, demonstrating robustness in
-                volatile environments typical of wireless
-                edge networks.
-              </p>
-
-              <p>
-                This work bridges theoretical AI
-                scheduling algorithms and practical
-                deployment in distributed AI systems.
-              </p>
-
+              <p>We want to explore reinforcement learning that places work and allocates bandwidth across edge and cloud nodes. This is planned research, not a current feature.</p>
+              <p>Questions we want to answer: can a learned scheduler beat static partitioning when network conditions change, and at what cost in complexity and energy.</p>
             `
-
           },
 
-
           post3: {
-
-            title:
-              "Edge AI Simulation: Enabling Realistic Federated Learning Experiments",
-
-            meta:
-              "March 10, 2026 • Edge AI • Federated Learning • IoT",
-
+            title: "Research Direction: Federated Learning on Edge Devices",
+            meta: "Future research direction • Edge AI",
             body: `
-
-              <p>
-                DDLSim-Lab now supports realistic
-                simulation of edge AI scenarios where
-                thousands of constrained devices with
-                intermittent connectivity participate
-                in federated learning processes.
-              </p>
-
-              <p>
-                The project models device-level
-                characteristics including limited
-                computational power, memory constraints,
-                battery levels and volatile wireless
-                connections.
-              </p>
-
-              <p>
-                Researchers can define custom device
-                profiles that represent real-world IoT
-                deployments, from smart sensors with
-                millisecond-range processing capabilities
-                to more powerful gateways.
-              </p>
-
-              <p>
-                The simulation captures the straggler
-                effect where slow devices delay global
-                model aggregation, and evaluates
-                mitigation strategies such as
-                asynchronous updates, device clustering
-                and prediction-based aggregation.
-              </p>
-
-              <p>
-                The findings show that traditional
-                federated averaging (FedAvg) performs
-                poorly under high device heterogeneity,
-                while adaptive weighting schemes and
-                momentum-based corrections can improve
-                convergence behavior.
-              </p>
-
+              <p>We want to study federated learning with constrained devices and intermittent links. This is planned research, not a current feature.</p>
+              <p>Questions we want to answer: how slow and disconnected devices affect aggregation, and which mitigation strategies help.</p>
             `
-
           }
 
         };

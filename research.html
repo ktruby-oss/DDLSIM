@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="DDLSim-Lab research capabilities, distributed deep learning experiments, fault injection, edge AI simulation, scheduling, and open research collaboration."
+    content="DDLSim-Lab research: what network faults cost distributed deep learning training, measured results, future research directions and open collaboration."
   >
 
   <meta name="theme-color" content="#0b1220">
@@ -1942,6 +1942,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="static/css/ddl-add.css">
 </head>
 
 <body>
@@ -2143,8 +2144,7 @@
       <p class="subtitle hero-description">
 
         DDLSim-Lab is a distributed simulation environment designed
-        for experimenting with deep learning systems, network conditions,
-        failures, scheduling, edge environments, and system resilience.
+        for measuring what network faults do to distributed deep learning, with scheduling, edge environments and advanced resilience as future research directions.
 
       </p>
 
@@ -2209,6 +2209,16 @@
 </section>
 
 
+<section class="ddl-add" id="research-video">
+  <h2>Our technical research, explained</h2>
+  <p>What does a bad network cost distributed training? Problem, testbed, findings, limits and next steps (1:48).</p>
+  <video controls playsinline preload="metadata" poster="static/images/research-poster.jpg">
+    <source src="static/videos/ddlsim_research.mp4" type="video/mp4">
+  </video>
+  <p class="ddl-note" style="margin-top:16px">Method and numbers: <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/results-v1.md">v1 results and raw data</a>.</p>
+</section>
+
+
 <!-- =========================================================
      RESEARCH INTRO
 ========================================================= -->
@@ -2231,10 +2241,7 @@
       </h2>
 
       <p>
-        The environment brings together configurable network behavior,
-        failure scenarios, compute resources, and distributed workloads
-        so researchers and developers can explore system behavior under
-        controlled conditions.
+        Version 1 injects delay, jitter, packet loss, bandwidth limits and link outages with tc/netem and measures PyTorch DDP training. The four topics below are future research directions, not implemented features yet.
       </p>
 
     </div>
@@ -2386,15 +2393,12 @@
 
 
         <p>
-          Supports Byzantine failures, network partitioning,
-          cascading failures, and hardware-level faults such as
-          bit flips and NIC drops to test system resilience in
-          highly volatile environments.
+          We want to study Byzantine failures, network partitioning, cascading failures and hardware-level faults such as bit flips and NIC drops.
         </p>
 
 
         <span class="research-tag">
-          RESILIENCE / FAULTS
+          FUTURE DIRECTION · RESILIENCE
         </span>
 
       </article>
@@ -2415,14 +2419,12 @@
 
 
         <p>
-          Train reinforcement learning agents to dynamically
-          allocate compute resources and bandwidth based on
-          workload characteristics and real-time network constraints.
+          We want to explore reinforcement learning agents that allocate compute and bandwidth from workload and network measurements.
         </p>
 
 
         <span class="research-tag">
-          RL / SCHEDULING
+          FUTURE DIRECTION · SCHEDULING
         </span>
 
       </article>
@@ -2443,15 +2445,12 @@
 
 
         <p>
-          Model heterogeneous edge-cloud hierarchies with
-          constrained devices, intermittent connectivity, and
-          strict latency bounds to represent modern IoT setups
-          and federated learning architectures.
+          We want to model edge-cloud hierarchies with constrained devices, intermittent connectivity and federated learning.
         </p>
 
 
         <span class="research-tag">
-          EDGE / CLOUD / IOT
+          FUTURE DIRECTION · EDGE
         </span>
 
       </article>
@@ -2472,15 +2471,12 @@
 
 
         <p>
-          Includes dedicated modules for simulating adversarial
-          network attacks, intrusion detection systems, gradient
-          leakage, and secure enclave training environments across
-          the cluster.
+          We want to study adversarial network attacks, intrusion detection, gradient leakage and secure enclave training.
         </p>
 
 
         <span class="research-tag">
-          SECURITY / AI
+          FUTURE DIRECTION · SECURITY
         </span>
 
       </article>
@@ -2511,9 +2507,7 @@
       </h2>
 
       <p>
-        The platform can support different research questions around
-        distributed learning, systems, networking, reliability,
-        and infrastructure.
+        Tracks 1 to 3 can be explored with version 1. Tracks 4 to 6 are future research directions.
       </p>
 
     </div>
@@ -2533,8 +2527,7 @@
         </h3>
 
         <p>
-          Study distributed deep learning behavior across
-          heterogeneous nodes and changing system conditions.
+          Study distributed deep learning behavior under changing network conditions.
         </p>
 
       </article>
@@ -2569,8 +2562,7 @@
         </h3>
 
         <p>
-          Explore how distributed systems respond to failures
-          and degraded infrastructure.
+          Explore how distributed training responds to link outages and degraded networks.
         </p>
 
       </article>
@@ -2587,8 +2579,7 @@
         </h3>
 
         <p>
-          Experiment with constrained devices, distributed data,
-          and heterogeneous edge-cloud environments.
+          Future direction: constrained devices, distributed data and edge-cloud environments.
         </p>
 
       </article>
@@ -2605,8 +2596,7 @@
         </h3>
 
         <p>
-          Investigate strategies for allocating compute,
-          bandwidth, and other distributed resources.
+          Future direction: strategies for allocating compute and bandwidth.
         </p>
 
       </article>
@@ -2623,8 +2613,7 @@
         </h3>
 
         <p>
-          Explore security scenarios affecting distributed
-          AI workloads and their surrounding infrastructure.
+          Future direction: security scenarios for distributed AI workloads.
         </p>
 
       </article>

@@ -1681,6 +1681,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="static/css/ddl-add.css">
 </head>
 
 <body>
@@ -1984,6 +1985,11 @@
           </a>
 
 
+          <a class="docs-nav-link" href="#deployment">
+            <span class="icon"><i class="fas fa-server"></i></span>
+            <span>Deployment</span>
+          </a>
+
           <a
             class="docs-nav-link"
             href="#citation"
@@ -2222,6 +2228,24 @@ pip install -r requirements.txt</code></pre>
              CITATION
         ==================================================== -->
 
+        <article class="doc-card" id="deployment">
+          <div class="doc-heading">
+            <div class="doc-number">03</div>
+            <div><h2>Deployment and monitoring</h2><p>Docker, Kubernetes, Grafana, transports and bare metal.</p></div>
+          </div>
+          <p class="doc-text">Two containers with 20 ms of added delay:</p>
+          <pre class="ddl-pre">DELAY_MS=20 docker compose up --build --abort-on-container-failure</pre>
+          <p class="doc-text">Kubernetes with Helm (the nodes need <code>sch_netem</code> and must allow <code>NET_ADMIN</code>; build the image and load it into your cluster first):</p>
+          <pre class="ddl-pre">docker build -t ddlsim-lab:1.0.0 .
+helm install exp1 deploy/kubernetes/ddlsim --set netem="delay 20ms" --set nodes=2</pre>
+          <p class="doc-text">Grafana and Prometheus dashboard at http://127.0.0.1:3000:</p>
+          <pre class="ddl-pre">docker compose -f deploy/grafana/docker-compose.yml up -d --build</pre>
+          <p class="doc-text">Transports: Gloo (default, used for the v1 results), ZeroMQ and MPI:</p>
+          <pre class="ddl-pre">python -m ddlsim run --backend zmq
+mpiexec -n 2 python -m ddlsim.bench.ddp_workload --backend mpi</pre>
+          <p class="doc-text">Bare-metal scripts are in <code>deploy/bare-metal/</code>. Physical multi-machine measurements and multi-node Kubernetes runs are planned.
+          Full guides: <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/platform.md">platform</a> and <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/deployment.md">deployment</a>.</p>
+        </article>
         <article
           class="doc-card citation"
           id="citation"
@@ -2230,7 +2254,7 @@ pip install -r requirements.txt</code></pre>
           <div class="doc-heading">
 
             <div class="doc-number">
-              03
+              04
             </div>
 
             <div>
@@ -2287,7 +2311,7 @@ pip install -r requirements.txt</code></pre>
 
             <pre><code>@software{truby2025ddlsimlab,
   author = {Truby, Kaitlyn Brishae},
-  title = {DDLSim-Lab: Distributed simulation environment using bare metal nodes},
+  title = {DDLSim-Lab: Network fault injection for distributed training},
   year = {2025},
   publisher = {GitHub},
   journal = {GitHub repository},
